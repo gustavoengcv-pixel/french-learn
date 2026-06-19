@@ -29,13 +29,18 @@ export async function POST(req: NextRequest) {
       systemInstruction: systemPrompt,
     });
 
-    // Convert messages to Gemini format
-    const history = messages.slice(0, -1).map((m: { role: string; content: string }) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    }));
-
     const lastMessage = messages[messages.length - 1];
+
+    // Gemini exige que o histórico comece com role 'user' — descarta mensagens iniciais do modelo
+    const prior = messages.slice(0, -1);
+    const firstUserIdx = prior.findIndex((m: { role: string }) => m.role === "user");
+    const history = (firstUserIdx >= 0 ? prior.slice(firstUserIdx) : []).map(
+      (m: { role: string; content: string }) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      })
+    );
+
     const chat = model.startChat({ history });
     const result = await chat.sendMessage(lastMessage.content);
     const content = result.response.text();
