@@ -47,19 +47,24 @@ html {
 }
 
 body {
-  /* Aurora + dot grid direto no background — sem z-index tricks */
   background-color: #09090b;
-  background-image:
-    radial-gradient(ellipse 70% 60% at 5% 15%,  rgba(100, 112, 243, 0.55) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 70% at 90% 80%, rgba(139,  92, 246, 0.45) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 45% at 50% -5%, rgba( 14, 165, 233, 0.30) 0%, transparent 50%),
-    radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
-  background-size: auto, auto, auto, 28px 28px;
-  background-attachment: fixed;
+  /* Dot grid sutil — visível em todo o fundo */
+  background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: rgb(var(--foreground));
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tema claro: sem aurora, sem grain, fundo limpo */
+html:not(.dark) body {
+  background-color: #f8fafc;
+  background-image: none;
+}
+
+html:not(.dark) .grain-overlay {
+  display: none;
 }
 
 /* ── Grain Overlay ──────────────────────────────────────────── */

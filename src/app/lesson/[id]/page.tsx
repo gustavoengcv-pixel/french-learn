@@ -1009,7 +1009,12 @@ export default function LessonPage() {
   const minsLeft = Math.ceil(stepsLeft * 0.5);
 
   return (
-    <div className="min-h-screen bg-transparent text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-white flex flex-col relative overflow-hidden">
+      {/* Aurora decoration */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-40 -left-20 w-[500px] h-[500px] rounded-full bg-brand-600/20 blur-[100px]" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-violet-600/18 blur-[90px]" />
+      </div>
       {/* Exit Confirmation Modal */}
       {showExitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">

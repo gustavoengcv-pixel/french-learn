@@ -102,7 +102,7 @@ Por onde quer começar?`,
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "Désolée ! Ocorreu um erro ao conectar com a IA. Verifique se sua chave OPENAI_API_KEY está configurada no arquivo `.env.local`.",
+            "Désolée ! Ocorreu um erro ao conectar com a IA. Verifique se sua chave GEMINI_API_KEY está configurada nas variáveis de ambiente da Vercel.",
           timestamp: new Date(),
         },
       ]);
@@ -120,10 +120,14 @@ Por onde quer começar?`,
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-white flex flex-col relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[500px] h-[400px] rounded-full bg-pink-600/15 blur-[100px]" />
+        <div className="absolute bottom-0 right-0 w-[350px] h-[350px] rounded-full bg-violet-600/15 blur-[80px]" />
+      </div>
       <Navbar />
 
-      <div className="flex-1 flex flex-col max-w-3xl mx-auto w-full px-4 pt-20 pb-0">
+      <div className="flex-1 flex flex-col max-w-3xl mx-auto w-full px-4 pt-20 pb-24 md:pb-4">
         {/* Header */}
         <div className="py-4 flex items-center justify-between border-b border-white/5">
           <div className="flex items-center gap-3">
@@ -256,7 +260,7 @@ Por onde quer começar?`,
             </button>
           </div>
           <p className="text-xs text-zinc-700 mt-2 text-center">
-            Requer OPENAI_API_KEY configurada em .env.local
+            Powered by Google Gemini · gratuito
           </p>
         </div>
       </div>

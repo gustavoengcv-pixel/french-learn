@@ -103,13 +103,20 @@ export default function DashboardPage() {
   const today = new Date().getDay();
 
   return (
-    <div className="min-h-screen bg-transparent text-white">
+    <div className="min-h-screen bg-transparent text-white relative overflow-hidden">
+      {/* Aurora decoration — inline, garantido aparecer */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-brand-600/25 blur-[120px]" />
+        <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-violet-600/20 blur-[100px]" />
+        <div className="absolute -bottom-32 left-1/3 w-[400px] h-[400px] rounded-full bg-cyan-600/12 blur-[90px]" />
+      </div>
+
       <AnimatePresence>
         {showOnboarding && <OnboardingModal onClose={closeOnboarding} />}
       </AnimatePresence>
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-24 md:pb-16">
+      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-24 md:pb-16">
         {/* ── Header ── */}
         <div className="flex items-start justify-between mb-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
