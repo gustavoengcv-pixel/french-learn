@@ -1,43 +1,45 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const DEMO_RESPONSE = `Olá! Sou a Claire, sua tutora de francês. 🇫🇷
+
+Estou em **modo demonstração** no momento — minha IA ainda não foi ativada.
+
+Para me ativar é simples:
+1. Acesse **aistudio.google.com** e faça login com sua conta Google
+2. Clique em **Get API Key** → **Create API key**
+3. Abra o arquivo \`.env.local\` na pasta do projeto
+4. Substitua \`your-gemini-key-here\` pela sua chave (começa com \`AIza...\`)
+5. Reinicie o servidor com \`npm run dev\`
+
+Enquanto isso, posso te dizer: **Bonjour** significa *Bom dia* e é a palavra mais importante do francês! 😊`;
 
 export async function POST(req: NextRequest) {
   try {
     const { messages, systemPrompt } = await req.json();
 
-    if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY.startsWith("sk-your")) {
-      return NextResponse.json(
-        {
-          content: `Olá! Sou a Claire, sua tutora de francês. 🇫🇷
-
-Estou em **modo demonstração** no momento — minha IA ainda não foi ativada.
-
-Para me ativar é simples:
-1. Acesse **platform.openai.com** e crie uma conta gratuita
-2. Gere uma chave de API (começa com \`sk-...\`)
-3. Abra o arquivo \`.env.local\` na pasta do projeto
-4. Substitua \`sk-your-openai-key-here\` pela sua chave
-5. Reinicie o servidor com \`npm run dev\`
-
-Enquanto isso, posso te dizer: **Bonjour** significa *Bom dia* e é a palavra mais importante do francês! 😊`,
-        },
-        { status: 200 }
-      );
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey || apiKey.startsWith("your-gemini")) {
+      return NextResponse.json({ content: DEMO_RESPONSE }, { status: 200 });
     }
 
-    const completion = await client.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: systemPrompt },
-        ...messages,
-      ],
-      max_tokens: 1000,
-      temperature: 0.7,
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({
+      model: "gemini-1.5-flash",
+      systemInstruction: systemPrompt,
     });
 
-    const content = completion.choices[0]?.message?.content ?? "Desculpe, não consegui gerar uma resposta.";
+    // Convert messages to Gemini format
+    const history = messages.slice(0, -1).map((m: { role: string; content: string }) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
+
+    const lastMessage = messages[messages.length - 1];
+    const chat = model.startChat({ history });
+    const result = await chat.sendMessage(lastMessage.content);
+    const content = result.response.text();
+
     return NextResponse.json({ content });
   } catch (error: unknown) {
     console.error("Claire API error:", error);

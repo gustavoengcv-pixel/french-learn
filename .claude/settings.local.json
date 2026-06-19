@@ -10,7 +10,9 @@
       "mcp__Claude_in_Chrome__get_page_text",
       "mcp__Claude_in_Chrome__find",
       "mcp__Claude_in_Chrome__javascript_tool",
-      "Bash(cd \"/c/Users/GustavoVieiraDUXSAO/Downloads/Aplicação - Francês Iniciante\")"
+      "Bash(cd \"/c/Users/GustavoVieiraDUXSAO/Downloads/Aplicação - Francês Iniciante\")",
+      "Bash(npm install *)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\nodejs\"; cd \"C:\\\\Users\\\\GustavoVieiraDUXSAO\\\\Downloads\\\\Aplicação - Francês Iniciante\"; npm install @google/generative-ai 2>&1 | Select-Object -Last 5)"
     ]
   }
 }
