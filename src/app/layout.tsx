@@ -38,10 +38,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          {/* Aurora background */}
-          <div className="aurora-blob aurora-blob-1" aria-hidden="true" />
-          <div className="aurora-blob aurora-blob-2" aria-hidden="true" />
-          <div className="aurora-blob aurora-blob-3" aria-hidden="true" />
           {/* Grain texture overlay */}
           <div className="grain-overlay" aria-hidden="true" />
           {children}
