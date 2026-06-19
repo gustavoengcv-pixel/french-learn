@@ -23,11 +23,31 @@ const config: Config = {
           900: "#313282",
           950: "#1e1d4c",
         },
+        quest: {
+          50: "#faf5ff",
+          100: "#f3e8ff",
+          200: "#e9d5ff",
+          300: "#d8b4fe",
+          400: "#c084fc",
+          500: "#a855f7",
+          600: "#9333ea",
+          700: "#7c3aed",
+          800: "#6d28d9",
+          900: "#5b21b6",
+          950: "#2e1065",
+        },
         accent: {
           gold: "#f59e0b",
           coral: "#f97316",
           mint: "#10b981",
           violet: "#8b5cf6",
+          cyan: "#06b6d4",
+        },
+        city: {
+          paris: "#7c3aed",
+          lyon: "#e11d48",
+          bordeaux: "#d97706",
+          nice: "#0891b2",
         },
       },
       fontFamily: {
@@ -45,6 +65,8 @@ const config: Config = {
         "scale-in": "scaleIn 0.3s ease-out",
         "pulse-slow": "pulse 3s infinite",
         shimmer: "shimmer 2s infinite",
+        float: "float 7s ease-in-out infinite",
+        "glow-pulse": "glowPulse 2.5s ease-in-out infinite",
       },
       keyframes: {
         fadeIn: {
@@ -67,6 +89,14 @@ const config: Config = {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
+        float: {
+          "0%, 100%": { transform: "translateY(0px) rotate(-3deg)" },
+          "50%": { transform: "translateY(-18px) rotate(3deg)" },
+        },
+        glowPulse: {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "0.9" },
+        },
       },
       backdropBlur: {
         xs: "2px",
@@ -76,6 +106,9 @@ const config: Config = {
         "glow-lg": "0 0 40px rgba(100, 112, 243, 0.4)",
         "inner-glow": "inset 0 0 20px rgba(100, 112, 243, 0.1)",
         glass: "0 8px 32px 0 rgba(31, 38, 135, 0.15)",
+        "glow-quest": "0 0 40px rgba(124, 58, 237, 0.5)",
+        "glow-accent": "0 0 30px rgba(6, 182, 212, 0.4)",
+        "glow-gold": "0 0 30px rgba(245, 158, 11, 0.4)",
       },
     },
   },

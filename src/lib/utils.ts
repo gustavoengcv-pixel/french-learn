@@ -94,12 +94,54 @@ export function getNextReviewDate(intervalDays: number): string {
   return date.toISOString();
 }
 
+export const CITY_PHASES = {
+  survival: {
+    city: "Paris",
+    emoji: "🗼",
+    subtitle: "La Survie",
+    desc: "Fundamentos essenciais para sobreviver em Paris",
+    color: "#7c3aed",
+    gradient: "from-violet-600 to-purple-700",
+    days: "1–30",
+  },
+  conversation: {
+    city: "Lyon",
+    emoji: "🍷",
+    subtitle: "La Conversation",
+    desc: "Conversação natural com os lyonnais",
+    color: "#e11d48",
+    gradient: "from-rose-600 to-pink-700",
+    days: "31–60",
+  },
+  professional: {
+    city: "Bordeaux",
+    emoji: "🍾",
+    subtitle: "Le Professionnel",
+    desc: "Francês profissional no coração do vinho",
+    color: "#d97706",
+    gradient: "from-amber-600 to-orange-700",
+    days: "61–80",
+  },
+  fluency: {
+    city: "Nice",
+    emoji: "🌊",
+    subtitle: "La Fluidité",
+    desc: "Fluência total na Côte d'Azur",
+    color: "#0891b2",
+    gradient: "from-cyan-600 to-sky-700",
+    days: "81–90",
+  },
+} as const;
+
+export const FRENCH_LEVELS = [
+  "Débutant",
+  "Explorateur",
+  "Touriste",
+  "Conversateur",
+  "Communicateur",
+  "Francophone",
+];
+
 export function getPhaseLabel(phase: string): string {
-  const labels: Record<string, string> = {
-    survival: "Sobrevivência",
-    conversation: "Conversação",
-    professional: "Profissional",
-    fluency: "Fluência",
-  };
-  return labels[phase] ?? phase;
+  return CITY_PHASES[phase as keyof typeof CITY_PHASES]?.city ?? phase;
 }
