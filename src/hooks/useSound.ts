@@ -68,26 +68,26 @@ const SOUNDS: Record<SoundType, (ctx: AudioContext) => void> = {
   // Arpejo maior C-E-G — sensação de acerto limpo
   correct: (ctx) => {
     const t = ctx.currentTime;
-    note(ctx, 523.25, t, 0.22, 0.24);          // C5
-    note(ctx, 659.25, t + 0.09, 0.22, 0.22);   // E5
-    note(ctx, 783.99, t + 0.18, 0.30, 0.26);   // G5
+    note(ctx, 523.25, t, 0.22, 0.50);          // C5
+    note(ctx, 659.25, t + 0.09, 0.22, 0.46);   // E5
+    note(ctx, 783.99, t + 0.18, 0.30, 0.52);   // G5
   },
 
-  // Descida suave C→Bb — "tente de novo", não punitivo
+  // Descida suave — "tente de novo", não punitivo
   wrong: (ctx) => {
     const t = ctx.currentTime;
-    note(ctx, 440, t, 0.18, 0.16, "sine");         // A4
-    note(ctx, 349.23, t + 0.18, 0.30, 0.12, "sine"); // F4 (descida suave)
+    note(ctx, 440, t, 0.18, 0.38, "sine");
+    note(ctx, 349.23, t + 0.18, 0.30, 0.30, "sine");
   },
 
   // Escala completa + acorde triunfal
   complete: (ctx) => {
     const t = ctx.currentTime;
     const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.5];
-    scale.forEach((f, i) => note(ctx, f, t + i * 0.07, 0.14, 0.18));
+    scale.forEach((f, i) => note(ctx, f, t + i * 0.07, 0.14, 0.38));
     // Acorde final C maior
     [523.25, 659.25, 783.99, 1046.5].forEach((f) =>
-      note(ctx, f, t + 0.60, 0.9, 0.14, "sine")
+      note(ctx, f, t + 0.60, 0.9, 0.30, "sine")
     );
   },
 
@@ -95,29 +95,29 @@ const SOUNDS: Record<SoundType, (ctx: AudioContext) => void> = {
   achievement: (ctx) => {
     const t = ctx.currentTime;
     const seq = [392.0, 493.88, 523.25, 659.25, 783.99];
-    seq.forEach((f, i) => note(ctx, f, t + i * 0.11, 0.35, 0.18, "triangle"));
+    seq.forEach((f, i) => note(ctx, f, t + i * 0.11, 0.35, 0.38, "triangle"));
     // Shimmer final
-    note(ctx, 1046.5, t + seq.length * 0.11, 0.6, 0.12, "sine");
+    note(ctx, 1046.5, t + seq.length * 0.11, 0.6, 0.28, "sine");
   },
 
-  // Ping duplo — leve e metálico
+  // Ping duplo — metálico
   xp: (ctx) => {
     const t = ctx.currentTime;
-    note(ctx, 1046.5, t, 0.06, 0.16, "sine");          // C6
-    note(ctx, 1318.5, t + 0.065, 0.09, 0.12, "sine");  // E6
+    note(ctx, 1046.5, t, 0.06, 0.36, "sine");
+    note(ctx, 1318.5, t + 0.065, 0.09, 0.28, "sine");
   },
 
   // Level up: fanfarra curta tipo videogame retrô
   levelup: (ctx) => {
     const t = ctx.currentTime;
     const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-    melody.forEach((f, i) => note(ctx, f, t + i * 0.09, 0.12, 0.2, "square"));
-    note(ctx, 1318.5, t + melody.length * 0.09, 0.5, 0.18, "sine");
+    melody.forEach((f, i) => note(ctx, f, t + i * 0.09, 0.12, 0.42, "square"));
+    note(ctx, 1318.5, t + melody.length * 0.09, 0.5, 0.40, "sine");
   },
 
-  // Clique UI — quase imperceptível, só tátil
+  // Clique UI — toque sutil
   click: (ctx) => {
-    note(ctx, 900, ctx.currentTime, 0.04, 0.08, "sine");
+    note(ctx, 900, ctx.currentTime, 0.04, 0.20, "sine");
   },
 };
 
