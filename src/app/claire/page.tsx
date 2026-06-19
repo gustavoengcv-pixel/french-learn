@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Mic, MicOff, RotateCcw, Sparkles } from "lucide-react";
+import { Send, RotateCcw, Sparkles, RefreshCw } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import type { ClaireMessage } from "@/types";
 
@@ -52,6 +52,8 @@ Por onde quer começar?`,
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const lastInputRef = useRef<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,6 +62,9 @@ Por onde quer começar?`,
 
   const sendMessage = async (content: string) => {
     if (!content.trim() || loading) return;
+
+    lastInputRef.current = content;
+    setHasError(false);
 
     const userMsg: ClaireMessage = {
       id: Date.now().toString(),
@@ -88,6 +93,10 @@ Por onde quer começar?`,
       if (!response.ok) throw new Error("API error");
 
       const data = await response.json();
+      if (data.isError) {
+        setHasError(true);
+        console.error("Claire API returned error response");
+      }
       const assistantMsg: ClaireMessage = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
@@ -95,14 +104,16 @@ Por onde quer começar?`,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMsg]);
-    } catch {
+    } catch (err) {
+      console.error("Claire fetch error:", err);
+      setHasError(true);
       setMessages((prev) => [
         ...prev,
         {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "Désolée ! Ocorreu um erro ao conectar com a IA. Verifique se sua chave GEMINI_API_KEY está configurada nas variáveis de ambiente da Vercel.",
+            "Ops! Não consegui me conectar agora. Verifique sua conexão e tente novamente. Se o problema persistir, a Claire pode estar em manutenção momentânea.",
           timestamp: new Date(),
         },
       ]);
@@ -230,6 +241,21 @@ Por onde quer começar?`,
                 </button>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* Retry bar */}
+        {hasError && (
+          <div className="flex items-center justify-between px-1 pb-2 pt-1">
+            <p className="text-xs text-red-400">Falha na conexão com a Claire</p>
+            <button
+              onClick={() => sendMessage(lastInputRef.current)}
+              disabled={loading || !lastInputRef.current}
+              className="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 border border-red-500/30 hover:border-red-400/50 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-lg transition-all disabled:opacity-40"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              Tentar novamente
+            </button>
           </div>
         )}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
@@ -23,10 +23,13 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const { progress } = useUserStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [, startTransition] = useTransition();
 
   const navigate = (href: string) => {
-    router.push(href);
     setMobileOpen(false);
+    startTransition(() => {
+      router.push(href);
+    });
   };
 
   return (

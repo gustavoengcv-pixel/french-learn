@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.0-flash",
       systemInstruction: systemPrompt,
     });
 
@@ -48,9 +48,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ content });
   } catch (error: unknown) {
     console.error("Claire API error:", error);
-    const message = error instanceof Error ? error.message : "Erro desconhecido";
     return NextResponse.json(
-      { content: `Erro ao conectar com a IA: ${message}` },
+      { content: "Ops! Não consegui me conectar agora. Verifique sua conexão e tente novamente. Se o problema persistir, a Claire pode estar em manutenção momentânea.", isError: true },
       { status: 200 }
     );
   }

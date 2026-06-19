@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Flame, Zap, Trophy, BookOpen, Clock, Target,
   ChevronRight, Lock, CheckCircle2,
@@ -114,6 +114,23 @@ export default function DashboardPage() {
   const today = new Date().getDay();
   const phases = ["survival", "conversation", "professional", "fluency"] as const;
 
+  // Derive which weekdays had study activity from streak + lastStudyDate
+  const studyDaysThisWeek = useMemo(() => {
+    const set = new Set<number>();
+    if (!progress.lastStudyDate || progress.streakDays === 0) return set;
+    const lastDate = new Date(progress.lastStudyDate);
+    const todayDate = new Date();
+    const weekStart = new Date(todayDate);
+    weekStart.setDate(todayDate.getDate() - todayDate.getDay());
+    weekStart.setHours(0, 0, 0, 0);
+    for (let i = 0; i < Math.min(progress.streakDays, 7); i++) {
+      const d = new Date(lastDate);
+      d.setDate(lastDate.getDate() - i);
+      if (d >= weekStart) set.add(d.getDay());
+    }
+    return set;
+  }, [progress.lastStudyDate, progress.streakDays]);
+
   return (
     <div className="min-h-screen bg-transparent text-white relative overflow-hidden">
       {/* Background aurora */}
@@ -180,15 +197,17 @@ export default function DashboardPage() {
             {/* Stats pills */}
             <div className="flex flex-wrap gap-2 mb-7">
               {[
-                { icon: Flame, value: progress.streakDays, label: "dias", color: "text-orange-400" },
-                { icon: Zap, value: progress.totalXP.toLocaleString(), label: "XP", color: "text-amber-400" },
-                { icon: BookOpen, value: progress.completedLessons.length, label: "lições", color: "text-emerald-400" },
-                { icon: Target, value: progress.wordsLearned.length, label: "palavras", color: "text-cyan-400" },
-              ].map(({ icon: Icon, value, label, color }) => (
-                <div key={label} className="flex items-center gap-2 bg-white/5 border border-white/8 rounded-xl px-4 py-2">
+                { icon: Flame, value: progress.streakDays, label: "dias", color: "text-orange-400", numColor: "#fb923c" },
+                { icon: Zap, value: progress.totalXP.toLocaleString(), label: "XP", color: "text-amber-400", numColor: "#fbbf24" },
+                { icon: BookOpen, value: progress.completedLessons.length, label: "lições", color: "text-emerald-400", numColor: "#34d399" },
+                { icon: Target, value: progress.wordsLearned.length, label: "palavras", color: "text-cyan-400", numColor: "#22d3ee" },
+              ].map(({ icon: Icon, value, label, color, numColor }) => (
+                <div key={label} className="flex items-center gap-2 bg-white/5 border border-white/8 rounded-xl px-4 py-2.5">
                   <Icon className={`w-4 h-4 ${color}`} />
-                  <span className="font-bold text-white">{value}</span>
-                  <span className="text-zinc-500 text-sm">{label}</span>
+                  <span className="text-lg font-black leading-none" style={{ color: numColor }}>
+                    {String(value)}
+                  </span>
+                  <span className="text-zinc-500 text-xs font-medium">{label}</span>
                 </div>
               ))}
             </div>
@@ -198,9 +217,8 @@ export default function DashboardPage() {
               <div
                 className="cursor-pointer group rounded-2xl p-5 transition-all duration-200 hover:brightness-110"
                 style={{
-                  background: "rgba(10,15,30,0.8)",
+                  background: "rgba(10,15,30,0.85)",
                   border: `1px solid ${cityData.color}25`,
-                  backdropFilter: "blur(20px)",
                 }}
                 onClick={() => router.push(`/lesson/${todayLesson.id}`)}
               >
@@ -420,21 +438,42 @@ export default function DashboardPage() {
               <div className="flex items-end gap-2 h-16">
                 {weekDays.map((day, i) => {
                   const isToday = i === today;
-                  const height = isToday ? 70 : Math.max(12, (i * 13 + 20) % 68);
+                  const isFuture = i > today;
+                  const studied = studyDaysThisWeek.has(i);
+                  const heightPct = studied ? 85 : isToday ? 22 : isFuture ? 8 : 10;
+                  const tooltipText = studied
+                    ? `${day}: Estudou! 🎯`
+                    : isToday
+                    ? `${day}: Hoje`
+                    : isFuture
+                    ? `${day}: Ainda não`
+                    : `${day}: Não estudou`;
                   return (
-                    <div key={day} className="flex-1 flex flex-col items-center gap-1.5">
+                    <div key={day} className="flex-1 flex flex-col items-center gap-1.5" title={tooltipText}>
                       <div
-                        className="w-full rounded-t transition-all"
+                        className="w-full rounded-t transition-all duration-500"
                         style={{
-                          height: `${height}%`,
-                          background: isToday
-                            ? `linear-gradient(to top, ${cityData.color}, ${cityData.color}80)`
+                          height: `${heightPct}%`,
+                          background: studied
+                            ? `linear-gradient(to top, ${cityData.color}, ${cityData.color}90)`
+                            : isToday
+                            ? `linear-gradient(to top, ${cityData.color}55, ${cityData.color}25)`
+                            : isFuture
+                            ? "rgba(255,255,255,0.03)"
                             : "rgba(255,255,255,0.07)",
+                          border: isToday && !studied ? `1px dashed ${cityData.color}40` : "none",
+                          borderRadius: "3px 3px 0 0",
                         }}
                       />
                       <span
                         className="text-xs"
-                        style={isToday ? { color: cityData.color, fontWeight: 600 } : { color: "#52525b" }}
+                        style={
+                          studied
+                            ? { color: cityData.color, fontWeight: 700 }
+                            : isToday
+                            ? { color: cityData.color, fontWeight: 500, opacity: 0.7 }
+                            : { color: "#52525b" }
+                        }
                       >
                         {day}
                       </span>
@@ -442,6 +481,9 @@ export default function DashboardPage() {
                   );
                 })}
               </div>
+              {studyDaysThisWeek.size === 0 && (
+                <p className="text-xs text-zinc-700 text-center mt-2">Complete uma lição para registrar atividade</p>
+              )}
             </motion.div>
 
             {/* Claire Quick Access */}

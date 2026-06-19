@@ -136,7 +136,10 @@ export default function LessonsPage() {
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-zinc-500 italic mb-1">{cd.subtitle}</p>
+                        <p className="text-sm text-zinc-500 italic mb-0.5">{cd.subtitle}</p>
+                        <p className="text-xs text-zinc-700 mb-1">
+                          ~{Math.round(phaseLessons.reduce((s, l) => s + l.duration, 0) / 60)} h · {phaseLessons.length} lições
+                        </p>
                         <p className="text-xs text-zinc-600 mb-3">{cd.desc}</p>
 
                         {isUnlocked && (

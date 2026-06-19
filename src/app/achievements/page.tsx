@@ -1,10 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Trophy, Lock } from "lucide-react";
+import { Trophy, Lock, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { useUserStore } from "@/store/userStore";
 import { achievements, levels } from "@/data/achievements";
+import type { Achievement, UserProgress } from "@/types";
+
+function getAchievementProgress(ach: Achievement, progress: UserProgress): { pct: number; current: number } {
+  const { condition } = ach;
+  let current = 0;
+  switch (condition.type) {
+    case "streak": current = progress.streakDays; break;
+    case "lessons": current = progress.completedLessons.length; break;
+    case "words": current = progress.wordsLearned.length; break;
+    case "xp": current = progress.totalXP; break;
+    default: return { pct: 0, current: 0 };
+  }
+  return { pct: Math.min(1, current / condition.value), current: Math.min(current, condition.value) };
+}
 
 export default function AchievementsPage() {
   const { progress } = useUserStore();
@@ -80,31 +94,58 @@ export default function AchievementsPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {achievements.map((ach, i) => {
               const unlocked = unlockedIds.has(ach.id);
+              const { pct, current } = unlocked ? { pct: 1, current: ach.condition.value } : getAchievementProgress(ach, progress);
               return (
                 <motion.div
                   key={ach.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className={`glass rounded-2xl p-5 transition-all ${
-                    unlocked ? "card-hover" : "opacity-50"
+                  className={`rounded-2xl p-5 border transition-all ${
+                    unlocked
+                      ? "border-amber-500/25 bg-amber-500/5 card-hover"
+                      : "glass border-white/5 opacity-65"
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div
-                      className={`text-3xl flex-shrink-0 ${
-                        unlocked ? "" : "grayscale opacity-40"
-                      }`}
-                    >
-                      {unlocked ? ach.icon : <Lock className="w-7 h-7 text-zinc-700 mt-1" />}
+                    <div className="flex-shrink-0 relative mt-0.5">
+                      {unlocked ? (
+                        <>
+                          <span className="text-3xl">{ach.icon}</span>
+                          <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-emerald-500 rounded-full flex items-center justify-center shadow">
+                            <CheckCircle2 className="w-3 h-3 text-white" />
+                          </div>
+                        </>
+                      ) : (
+                        <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                          <Lock className="w-5 h-5 text-zinc-600" />
+                        </div>
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm">{ach.titlePt}</p>
+                      <p className={`font-semibold text-sm ${unlocked ? "text-white" : "text-zinc-300"}`}>
+                        {ach.titlePt}
+                      </p>
                       <p className="text-xs text-zinc-500 italic">{ach.title}</p>
                       <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{ach.description}</p>
                       <span className="text-xs text-amber-400 font-medium mt-1 block">
                         +{ach.xpReward} XP
                       </span>
+                      {/* Progress bar for locked achievements with partial progress */}
+                      {!unlocked && pct > 0 && (
+                        <div className="mt-3">
+                          <div className="flex justify-between text-xs text-zinc-600 mb-1">
+                            <span>{current.toLocaleString()} / {ach.condition.value.toLocaleString()}</span>
+                            <span>{Math.round(pct * 100)}%</span>
+                          </div>
+                          <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
+                            <div
+                              className="h-full rounded-full transition-all duration-700"
+                              style={{ width: `${pct * 100}%`, background: "linear-gradient(90deg, #7c3aed, #9333ea)" }}
+                            />
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>

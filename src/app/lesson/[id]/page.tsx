@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useTransition } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -833,6 +833,7 @@ export default function LessonPage() {
     : CITY_PHASES.survival;
 
   const { play, muted, toggleMute } = useSound();
+  const [, startTransition] = useTransition();
 
   const [steps, setSteps] = useState<Step[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
@@ -872,13 +873,16 @@ export default function LessonPage() {
   }, [advance]);
 
   const handleComplete = useCallback(() => {
+    advance(); // visual first — immediate
     if (lesson && !completed) {
       setCompleted(true);
-      completeLesson(lesson.id, lesson.xpReward + xpEarned, lesson.vocabulary.map((v) => v.id));
-      updateStreak();
       play("complete");
+      // defer localStorage write out of click critical path
+      queueMicrotask(() => {
+        completeLesson(lesson.id, lesson.xpReward + xpEarned, lesson.vocabulary.map((v) => v.id));
+        updateStreak();
+      });
     }
-    advance();
   }, [lesson, completed, xpEarned, completeLesson, updateStreak, advance, play]);
 
   if (!lesson) {
@@ -940,10 +944,18 @@ export default function LessonPage() {
           <X className="w-5 h-5" />
         </button>
 
-        <ProgressBar current={stepIndex} total={steps.length} color={cityData.color} />
+        <div className="flex-1 flex flex-col gap-1">
+          <ProgressBar current={stepIndex} total={steps.length} color={cityData.color} />
+          {steps.length > 0 && currentStep?.kind !== "warmup" && currentStep?.kind !== "complete" && (
+            <div className="flex justify-between text-[10px] text-zinc-700 px-0.5">
+              <span>Etapa {stepIndex} de {steps.length - 2}</span>
+              {minsLeft > 0 && <span>~{minsLeft}min</span>}
+            </div>
+          )}
+        </div>
 
         <div className="flex items-center gap-2 flex-shrink-0">
-          {minsLeft > 0 && (
+          {(currentStep?.kind === "warmup" || currentStep?.kind === "complete") && minsLeft > 0 && (
             <span className="text-xs text-zinc-700 hidden sm:block">~{minsLeft}m</span>
           )}
           <button onClick={toggleMute}
@@ -1041,9 +1053,9 @@ export default function LessonPage() {
                   cityColor={cityData.color}
                   onNext={() => {
                     const next = lessons.find((l) => l.dayNumber === lesson.dayNumber + 1);
-                    router.push(next ? `/lesson/${next.id}` : "/dashboard");
+                    startTransition(() => router.push(next ? `/lesson/${next.id}` : "/dashboard"));
                   }}
-                  onDashboard={() => router.push("/dashboard")}
+                  onDashboard={() => startTransition(() => router.push("/dashboard"))}
                 />
               )}
             </motion.div>
