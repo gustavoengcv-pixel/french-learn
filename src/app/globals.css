@@ -296,3 +296,131 @@ html:not(.dark) .grain-overlay {
 .animate-glow-pulse {
   animation: glowPulse 4s ease-in-out infinite;
 }
+
+/* ── Shake Animation (wrong answers) ────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%  { transform: translateX(-10px); }
+  30%  { transform: translateX(9px); }
+  45%  { transform: translateX(-7px); }
+  60%  { transform: translateX(6px); }
+  75%  { transform: translateX(-4px); }
+  90%  { transform: translateX(3px); }
+}
+.animate-shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ── XP Pop animation ────────────────────────────────────────── */
+@keyframes xp-pop {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
+}
+.animate-xp-pop {
+  animation: xp-pop 0.8s ease-out forwards;
+}
+
+/* ── Scrollbar refinement ────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.45);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE — Native theme (NOT a dark theme inversion)
+   Colors: #FFFFFF #F8FAFC #F1F5F9 #EEF2FF #F5F3FF
+   ═══════════════════════════════════════════════════════════════ */
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html:not(.dark) body {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(circle, rgba(100,116,139,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #0F172A;
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+html:not(.dark) .glass:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(124, 58, 237, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+html:not(.dark) .glass-premium {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09), 0 1px 0 rgba(255,255,255,1) inset;
+}
+
+html:not(.dark) .glass-quest {
+  background: rgba(124, 58, 237, 0.05);
+  border-color: rgba(124, 58, 237, 0.14);
+}
+
+html:not(.dark) .grain-overlay { display: none; }
+
+/* Light mode gradient texts */
+html:not(.dark) .gradient-text {
+  background: linear-gradient(135deg, #4f52e7 0%, #7c3aed 60%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html:not(.dark) .gradient-text-quest {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Light mode text colors */
+html:not(.dark) .text-white         { color: #0F172A !important; }
+html:not(.dark) .text-zinc-100      { color: #1E293B !important; }
+html:not(.dark) .text-zinc-200      { color: #334155 !important; }
+html:not(.dark) .text-zinc-300      { color: #475569 !important; }
+html:not(.dark) .text-zinc-400      { color: #64748B !important; }
+html:not(.dark) .text-zinc-500      { color: #94A3B8 !important; }
+html:not(.dark) .text-zinc-600      { color: #CBD5E1 !important; }
+
+/* Light mode backgrounds */
+html:not(.dark) .bg-white\/5        { background: rgba(15,23,42,0.04) !important; }
+html:not(.dark) .bg-white\/8        { background: rgba(15,23,42,0.05) !important; }
+html:not(.dark) .bg-white\/10       { background: rgba(15,23,42,0.06) !important; }
+
+/* Light mode borders */
+html:not(.dark) .border-white\/5    { border-color: rgba(15,23,42,0.06) !important; }
+html:not(.dark) .border-white\/8    { border-color: rgba(15,23,42,0.07) !important; }
+html:not(.dark) .border-white\/10   { border-color: rgba(15,23,42,0.08) !important; }
+
+/* Light mode lesson page top bar */
+html:not(.dark) .bg-\[#07\0B14\]\/92 { background: rgba(248,250,252,0.94) !important; }
+
+/* Light mode progress bars */
+html:not(.dark) .progress-bar { background: rgba(15,23,42,0.08); }
+
+/* Light mode scrollbar */
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.18);
+}
+
+/* Light mode selection */
+html:not(.dark) ::selection {
+  background: rgba(124, 58, 237, 0.15);
+  color: #0F172A;
+}

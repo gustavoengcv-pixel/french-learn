@@ -33,15 +33,21 @@ export function Navbar() {
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo — French Journey identity */}
           <button
             onClick={() => navigate("/dashboard")}
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-sm font-bold text-white">
-              F
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0"
+              style={{ background: "linear-gradient(135deg, #7c3aed, #9333ea)" }}
+            >
+              🗼
             </div>
-            <span className="font-semibold text-lg tracking-tight">FrenchLearn</span>
+            <div className="flex flex-col leading-none">
+              <span className="font-bold text-sm tracking-tight text-white">French Journey</span>
+              <span className="text-[10px] text-zinc-600 font-medium tracking-wide">Paris → Nice</span>
+            </div>
           </button>
 
           {/* Desktop nav */}
@@ -55,9 +61,10 @@ export function Navbar() {
                   className={cn(
                     "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                     active
-                      ? "bg-brand-600/20 text-brand-300"
+                      ? "text-quest-300"
                       : "text-zinc-400 hover:text-white hover:bg-white/5"
                   )}
+                  style={active ? { background: "rgba(124,58,237,0.15)" } : {}}
                 >
                   <item.icon className="w-4 h-4" />
                   {item.label}
@@ -68,15 +75,20 @@ export function Navbar() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1.5 bg-orange-500/10 border border-orange-500/20 rounded-full px-3 py-1.5">
+            <div className="hidden sm:flex items-center gap-1.5 rounded-full px-3 py-1.5"
+              style={{ background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.2)" }}>
               <Flame className="w-4 h-4 text-orange-400" />
               <span className="text-sm font-bold text-orange-300">{progress.streakDays}</span>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1.5">
+            <div className="hidden sm:flex items-center gap-1.5 rounded-full px-3 py-1.5"
+              style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.2)" }}>
               <Zap className="w-4 h-4 text-amber-400" />
               <span className="text-sm font-bold text-amber-300">{progress.totalXP}</span>
             </div>
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-xs font-bold text-white">
+            <div
+              className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+              style={{ background: "linear-gradient(135deg, #7c3aed, #06b6d4)" }}
+            >
               {progress.level}
             </div>
             <button
@@ -108,10 +120,9 @@ export function Navbar() {
                   onClick={() => navigate(item.href)}
                   className={cn(
                     "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-                    active
-                      ? "bg-brand-600/20 text-brand-300"
-                      : "text-zinc-400 hover:text-white hover:bg-white/5"
+                    active ? "text-quest-300" : "text-zinc-400 hover:text-white hover:bg-white/5"
                   )}
+                  style={active ? { background: "rgba(124,58,237,0.15)" } : {}}
                 >
                   <item.icon className="w-5 h-5" />
                   {item.label}
@@ -142,7 +153,7 @@ export function Navbar() {
               onClick={() => navigate(item.href)}
               className={cn(
                 "flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all flex-1",
-                active ? "text-brand-400" : "text-zinc-600 hover:text-zinc-400"
+                active ? "text-quest-400" : "text-zinc-600 hover:text-zinc-400"
               )}
             >
               <item.icon className="w-5 h-5" />
