@@ -11,14 +11,21 @@ export type SoundType =
   | "levelup"     // subiu de nível → fanfarra especial
   | "click";      // navegação → toque sutil
 
-type AudioCtx = AudioContext & { webkitAudioContext?: AudioContext };
+let _ctx: AudioContext | null = null;
 
 function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
-  const W = window as Window & { webkitAudioContext?: new () => AudioContext };
-  const Ctor = window.AudioContext ?? W.webkitAudioContext;
-  if (!Ctor) return null;
-  return new Ctor();
+  if (!_ctx) {
+    const W = window as Window & { webkitAudioContext?: new () => AudioContext };
+    const Ctor = window.AudioContext ?? W.webkitAudioContext;
+    if (!Ctor) return null;
+    _ctx = new Ctor();
+  }
+  // Resume caso o navegador tenha suspendido o contexto
+  if (_ctx.state === "suspended") {
+    _ctx.resume();
+  }
+  return _ctx;
 }
 
 function note(
@@ -26,7 +33,7 @@ function note(
   freq: number,
   start: number,
   dur: number,
-  vol = 0.22,
+  vol = 0.35,
   wave: OscillatorType = "sine"
 ) {
   const osc = ctx.createOscillator();
