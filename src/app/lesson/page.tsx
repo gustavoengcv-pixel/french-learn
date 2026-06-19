@@ -22,7 +22,7 @@ export default function LessonsPage() {
   const phases = ["survival", "conversation", "professional", "fluency"] as const;
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
+    <div className="min-h-screen bg-transparent text-white">
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-24 md:pb-16">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">

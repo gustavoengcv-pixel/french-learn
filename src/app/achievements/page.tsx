@@ -14,7 +14,7 @@ export default function AchievementsPage() {
   const nextLevel = levels.find((l) => l.level === progress.level + 1);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
+    <div className="min-h-screen bg-transparent text-white">
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-24 md:pb-16">
         {/* Header */}

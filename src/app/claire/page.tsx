@@ -120,7 +120,7 @@ Por onde quer começar?`,
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-white flex flex-col">
       <Navbar />
 
       <div className="flex-1 flex flex-col max-w-3xl mx-auto w-full px-4 pt-20 pb-0">

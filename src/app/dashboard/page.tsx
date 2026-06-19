@@ -103,7 +103,7 @@ export default function DashboardPage() {
   const today = new Date().getDay();
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
+    <div className="min-h-screen bg-transparent text-white">
       <AnimatePresence>
         {showOnboarding && <OnboardingModal onClose={closeOnboarding} />}
       </AnimatePresence>

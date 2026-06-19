@@ -11,21 +11,15 @@ export type SoundType =
   | "levelup"     // subiu de nível → fanfarra especial
   | "click";      // navegação → toque sutil
 
-let _ctx: AudioContext | null = null;
-
 function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
-  if (!_ctx) {
-    const W = window as Window & { webkitAudioContext?: new () => AudioContext };
-    const Ctor = window.AudioContext ?? W.webkitAudioContext;
-    if (!Ctor) return null;
-    _ctx = new Ctor();
-  }
-  // Resume caso o navegador tenha suspendido o contexto
-  if (_ctx.state === "suspended") {
-    _ctx.resume();
-  }
-  return _ctx;
+  const W = window as Window & { webkitAudioContext?: new () => AudioContext };
+  const Ctor = window.AudioContext ?? W.webkitAudioContext;
+  if (!Ctor) return null;
+  const ctx = new Ctor();
+  // Resume se o navegador suspendeu (política de autoplay)
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
 }
 
 function note(
@@ -134,6 +128,8 @@ export function useSound() {
       if (!ctx) return;
       try {
         SOUNDS[type]?.(ctx);
+        // Fecha o contexto após o som terminar para não interferir no TTS
+        setTimeout(() => ctx.close(), 3000);
       } catch {
         // ignora erros de audio (ex: tab em background)
       }
