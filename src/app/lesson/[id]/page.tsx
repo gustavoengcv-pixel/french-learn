@@ -5,12 +5,13 @@ import { useRouter, useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, ChevronRight, CheckCircle2, XCircle, Zap,
-  Volume2, Mic, MicOff, ArrowRight, RotateCcw,
+  Volume2, VolumeX, Mic, MicOff, ArrowRight, RotateCcw,
   BookOpen, Target, Clock,
 } from "lucide-react";
 import { lessons } from "@/data/lessons";
 import { useUserStore } from "@/store/userStore";
 import { useTTS, useSTT } from "@/hooks/useSpeech";
+import { useSound } from "@/hooks/useSound";
 import type { Vocabulary, Exercise } from "@/types";
 import { cn, checkAnswer, checkExactAnswer, extractAlternatives } from "@/lib/utils";
 
@@ -943,6 +944,8 @@ export default function LessonPage() {
   const lessonId = params.id as string;
   const lesson = lessons.find((l) => l.id === lessonId);
 
+  const { play, muted, toggleMute } = useSound();
+
   const [steps, setSteps] = useState<Step[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
@@ -965,9 +968,12 @@ export default function LessonPage() {
     if (isCorrect) {
       setCorrect((c) => c + 1);
       setXpEarned((x) => x + points);
+      play("correct");
+    } else {
+      play("wrong");
     }
     setTimeout(advance, 400);
-  }, [advance]);
+  }, [advance, play]);
 
   const handleSpeakResult = useCallback((score: number) => {
     if (score > 0) setSpeakScores((s) => [...s, score]);
@@ -980,9 +986,10 @@ export default function LessonPage() {
       const wordIds = lesson.vocabulary.map((v) => v.id);
       completeLesson(lesson.id, lesson.xpReward + xpEarned, wordIds);
       updateStreak();
+      play("complete");
     }
     advance();
-  }, [lesson, completed, xpEarned, completeLesson, updateStreak, advance]);
+  }, [lesson, completed, xpEarned, completeLesson, updateStreak, advance, play]);
 
   if (!lesson) {
     return (
@@ -1040,6 +1047,13 @@ export default function LessonPage() {
           {minsLeft > 0 && (
             <span className="text-zinc-500 text-xs hidden sm:block">~{minsLeft}min</span>
           )}
+          <button
+            onClick={toggleMute}
+            className="text-zinc-500 hover:text-white transition-colors p-1"
+            title={muted ? "Ativar sons" : "Silenciar"}
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
           <div className="flex items-center gap-1 text-amber-400 text-sm font-bold min-w-[48px] justify-end">
             <Zap className="w-4 h-4" />
             {xpEarned}
